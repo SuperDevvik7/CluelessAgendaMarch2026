@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forum Meeting — Clueless</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #0f1729;
+      --navy-mid: #1a2744;
+      --accent: #6c5ce7;
+      --accent-2: #a29bfe;
+      --pink: #fd79a8;
+      --orange: #fdcb6e;
+      --teal: #00cec9;
+      --green: #55efc4;
+      --surface: #f8f9fc;
+      --card-bg: #ffffff;
+      --text: #1a2744;
+      --text-sub: #636e83;
+      --border: #e8ecf4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--surface);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem 1.5rem;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 80%, rgba(108,92,231,0.2) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(253,121,168,0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 50% 50%, rgba(0,206,201,0.08) 0%, transparent 70%);
+      animation: bgShift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgShift {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0.7; transform: scale(1.15) rotate(2deg); }
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    .hero-emoji {
+      font-size: clamp(3rem, 8vw, 5rem);
+      margin-bottom: 1rem;
+      display: inline-block;
+      animation: wave 2s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(15deg); }
+      50% { transform: rotate(-5deg); }
+      75% { transform: rotate(10deg); }
+    }
+
+    .hero-org {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.35em;
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.2s;
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.75rem, 10vw, 6rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.35s;
+    }
+
+    .hero-title .line-1 {
+      display: block;
+      color: white;
+    }
+
+    .hero-title .line-2 {
+      display: block;
+      background: linear-gradient(135deg, var(--accent-2), var(--pink), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-details {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.5s;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px;
+      padding: 0.45rem 1rem;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .hero-chip .chip-icon { font-size: 1rem; }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.65s;
+    }
+
+    .countdown-unit {
+      text-align: center;
+    }
+
+    .countdown-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 700;
+      color: white;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      width: clamp(56px, 14vw, 72px);
+      height: clamp(56px, 14vw, 72px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .countdown-label {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.35);
+      font-weight: 600;
+    }
+
+    .countdown-sep {
+      font-size: 1.5rem;
+      color: rgba(255,255,255,0.2);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .countdown-past {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--green);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* Scroll indicator */
+    .scroll-cue {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.9s;
+    }
+
+    .scroll-cue span {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .scroll-arrow {
+      width: 20px;
+      height: 20px;
+      border-right: 2px solid rgba(255,255,255,0.25);
+      border-bottom: 2px solid rgba(255,255,255,0.25);
+      transform: rotate(45deg);
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 1; }
+      50% { transform: rotate(45deg) translate(4px, 4px); opacity: 0.4; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══════════════════════════════════════
+       AGENDA SECTION
+    ═══════════════════════════════════════ */
+    .agenda-section {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem 6rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      margin-top: 0.5rem;
+      color: var(--text-sub);
+      font-size: 0.95rem;
+    }
+
+    /* Cards */
+    .agenda-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .agenda-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 1.75rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 41, 0.04);
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: default;
+    }
+
+    .agenda-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .agenda-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .agenda-card:nth-child(1)::before { background: linear-gradient(90deg, var(--orange), #e17055); }
+    .agenda-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .agenda-card:nth-child(3)::before { background: linear-gradient(90deg, var(--pink), #e84393); }
+    .agenda-card:nth-child(4)::before { background: linear-gradient(90deg, var(--teal), var(--green)); }
+
+    .agenda-card:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 8px 30px rgba(15, 23, 41, 0.1);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .agenda-card:nth-child(1) .card-icon { background: rgba(253,203,110,0.15); }
+    .agenda-card:nth-child(2) .card-icon { background: rgba(108,92,231,0.1); }
+    .agenda-card:nth-child(3) .card-icon { background: rgba(253,121,168,0.12); }
+    .agenda-card:nth-child(4) .card-icon { background: rgba(0,206,201,0.12); }
+
+    .card-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.5;
+    }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .card-desc {
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .card-footer {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .card-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .pill-warm { background: rgba(253,203,110,0.15); color: #e17055; }
+    .pill-purple { background: rgba(108,92,231,0.1); color: var(--accent); }
+    .pill-pink { background: rgba(253,121,168,0.12); color: #e84393; }
+    .pill-teal { background: rgba(0,206,201,0.12); color: #00b894; }
+
+    /* ═══════════════════════════════════════
+       STAGGER DELAYS
+    ═══════════════════════════════════════ */
+    .agenda-card:nth-child(1) { transition-delay: 0s; }
+    .agenda-card:nth-child(2) { transition-delay: 0.1s; }
+    .agenda-card:nth-child(3) { transition-delay: 0.2s; }
+    .agenda-card:nth-child(4) { transition-delay: 0.3s; }
+
+    /* ═══════════════════════════════════════
+       QUOTE STRIP
+    ═══════════════════════════════════════ */
+    .vibe-strip {
+      background: var(--navy);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vibe-strip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 50% 100%, rgba(108,92,231,0.15) 0%, transparent 70%);
+    }
+
+    .vibe-text {
+      position: relative;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.25rem, 4vw, 1.75rem);
+      font-weight: 600;
+      color: white;
+      line-height: 1.4;
+      max-width: 500px;
+      margin: 0 auto;
+      letter-spacing: -0.01em;
+    }
+
+    .vibe-text span {
+      background: linear-gradient(135deg, var(--accent-2), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .vibe-sub {
+      position: relative;
+      margin-top: 1rem;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.8rem;
+    }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    .footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-sub {
+      color: rgba(255,255,255,0.25);
+      font-size: 0.78rem;
+    }
+
+    /* ═══════════════════════════════════════
+       CONFETTI CANVAS
+    ═══════════════════════════════════════ */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ═══════════════════════════════════════
+       TILT ON HOVER (desktop only)
+    ═══════════════════════════════════════ */
+    @media (hover: hover) {
+      .agenda-card {
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.15s ease;
+      }
+    }
+
+    /* ═══════════════════════════════════════
+       MOBILE POLISH
+    ═══════════════════════════════════════ */
+    @media (max-width: 480px) {
+      .hero { padding: 1.5rem 1.25rem; }
+      .agenda-section { padding: 3rem 1rem 5rem; }
+      .agenda-card { padding: 1.5rem 1.25rem; border-radius: 16px; }
+      .card-icon { width: 44px; height: 44px; font-size: 1.25rem; border-radius: 12px; }
+      .card-title { font-size: 1.1rem; }
+      .countdown { gap: 0.5rem; }
+      .countdown-num {
+        width: 52px;
+        height: 52px;
+        font-size: 1.5rem;
+        border-radius: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-emoji">&#x1F389;</div>
+    <p class="hero-org">Clueless presents</p>
+    <h1 class="hero-title">
+      <span class="line-1">Forum</span>
+      <span class="line-2">Meeting</span>
+    </h1>
+    <div class="hero-details">
+      <span class="hero-chip"><span class="chip-icon">&#x1F4C5;</span> Tuesday, 31 Mar 2026</span>
+      <span class="hero-chip"><span class="chip-icon">&#x1F552;</span> 7:30 PM IST onwards</span>
+    </div>
+
+    <div class="countdown" id="countdown"></div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>What's cookin'</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ══ AGENDA ══ -->
+<section class="agenda-section">
+  <div class="section-header">
+    <p class="section-tag">The Plan</p>
+    <h2 class="section-title">Here's what's happening</h2>
+    <p class="section-sub">No strict timings. Just vibes and good order.</p>
+  </div>
+
+  <div class="agenda-list">
+
+    <!-- 1 — Icebreaker -->
+    <div class="agenda-card">
+      <div class="card-top">
+        <div class="card-icon">&#x1F9CA;</div>
+        <div>
+          <span class="card-number">First up</span>
+          <h3 class="card-title">Icebreaker</h3>
+        </div>
+      </div>
+      <p class="card-desc">
+        Kicking things off with something to get everyone talking, laughing, and loosened up. Strangers become friends. Friends become chaotic.
+      </p>
+      <div class="card-footer">
+        <span class="card-pill pill-warm">&#x1F525; Warm-up</span>
+        <span class="card-pill pill-warm">&#x1F91D; Get to know</span>
+      </div>
+    </div>
+
+    <!-- 2 — 5% -->
+    <div class="agenda-card">
+      <div class="card-top">
+        <div class="card-icon">&#x1F4CA;</div>
+        <div>
+          <span class="card-number">Then</span>
+          <h3 class="card-title">5%</h3>
+        </div>
+      </div>
+      <p class="card-desc">
+        The segment where we get real. Updates, numbers, progress, and all the things that keep the engine running. Quick, punchy, no fluff.
+      </p>
+      <div class="card-footer">
+        <span class="card-pill pill-purple">&#x1F4C8; Updates</span>
+        <span class="card-pill pill-purple">&#x1F3AF; Progress</span>
+      </div>
+    </div>
+
+    <!-- 3 — Arushi's Lifeline -->
+    <div class="agenda-card">
+      <div class="card-top">
+        <div class="card-icon">&#x1FA76;</div>
+        <div>
+          <span class="card-number">Main event</span>
+          <h3 class="card-title">Arushi's Lifeline</h3>
+        </div>
+      </div>
+      <p class="card-desc">
+        The spotlight segment. Arushi takes the stage — expect insights, stories, and a whole lot of personality. Don't miss this one.
+      </p>
+      <div class="card-footer">
+        <span class="card-pill pill-pink">&#x2728; Featured</span>
+        <span class="card-pill pill-pink">&#x1F399;&#xFE0F; Spotlight</span>
+      </div>
+    </div>
+
+    <!-- 4 — Games -->
+    <div class="agenda-card">
+      <div class="card-top">
+        <div class="card-icon">&#x1F3B2;</div>
+        <div>
+          <span class="card-number">Grand finale</span>
+          <h3 class="card-title">Games</h3>
+        </div>
+      </div>
+      <p class="card-desc">
+        Time to scheme, bluff, and betray your friends. Avalon is on the table — trust nobody, suspect everyone. May the best liar win.
+      </p>
+      <div class="card-footer">
+        <span class="card-pill pill-teal">&#x1F3AE; Avalon</span>
+        <span class="card-pill pill-teal">&#x1F608; Deception</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ VIBE STRIP ══ -->
+<section class="vibe-strip">
+  <p class="vibe-text">Show up. Have fun.<br><span>Leave with stories.</span></p>
+  <p class="vibe-sub">see you on the 31st &#x1F44B;</p>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <p class="footer-logo">CLUELESS</p>
+  <p class="footer-sub">Forum Meeting &middot; 31.03.2026</p>
+</footer>
+
+<script>
+  // ── Countdown to 31 March 2026 7:30 PM IST (UTC+5:30) ──
+  const targetDate = new Date('2026-03-31T14:00:00Z'); // 7:30 PM IST = 2:00 PM UTC
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = targetDate - now;
+    const el = document.getElementById('countdown');
+
+    if (diff <= 0) {
+      el.innerHTML = '<span class="countdown-past">&#x1F680; It\'s happening NOW!</span>';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    el.innerHTML = `
+      <div class="countdown-unit">
+        <div class="countdown-num">${String(days).padStart(2,'0')}</div>
+        <span class="countdown-label">Days</span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit">
+        <div class="countdown-num">${String(hours).padStart(2,'0')}</div>
+        <span class="countdown-label">Hours</span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit">
+        <div class="countdown-num">${String(mins).padStart(2,'0')}</div>
+        <span class="countdown-label">Mins</span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit">
+        <div class="countdown-num">${String(secs).padStart(2,'0')}</div>
+        <span class="countdown-label">Secs</span>
+      </div>
+    `;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.agenda-card').forEach(c => observer.observe(c));
+
+  // ── Parallax hero ──
+  const heroContent = document.querySelector('.hero-content');
+  window.addEventListener('scroll', () => {
+    const s = window.scrollY;
+    if (s < window.innerHeight) {
+      heroContent.style.transform = `translateY(${s * 0.25}px)`;
+      heroContent.style.opacity = 1 - s / (window.innerHeight * 0.7);
+    }
+  }, { passive: true });
+
+  // ── 3D tilt on cards (desktop) ──
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.agenda-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-3px) perspective(800px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0) perspective(800px) rotateX(0) rotateY(0)';
+      });
+    });
+  }
+
+  // ── Mini confetti burst on page load ──
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+  const colors = ['#6c5ce7', '#a29bfe', '#fd79a8', '#fdcb6e', '#00cec9', '#55efc4', '#fff'];
+  let confettiPieces = [];
+
+  function spawnConfetti(count = 80) {
+    for (let i = 0; i < count; i++) {
+      confettiPieces.push({
+        x: canvas.width * 0.5 + (Math.random() - 0.5) * canvas.width * 0.6,
+        y: canvas.height * 0.35,
+        w: Math.random() * 8 + 4,
+        h: Math.random() * 4 + 2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 8,
+        vy: -(Math.random() * 8 + 4),
+        gravity: 0.18 + Math.random() * 0.08,
+        rotation: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 12,
+        opacity: 1,
+        decay: 0.008 + Math.random() * 0.006
+      });
+    }
+  }
+
+  function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confettiPieces = confettiPieces.filter(p => p.opacity > 0);
+    confettiPieces.forEach(p => {
+      p.vy += p.gravity;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rotation += p.rotSpeed;
+      p.opacity -= p.decay;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation * Math.PI / 180);
+      ctx.globalAlpha = Math.max(0, p.opacity);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (confettiPieces.length > 0) requestAnimationFrame(drawConfetti);
+  }
+
+  setTimeout(() => { spawnConfetti(100); drawConfetti(); }, 600);
+
+  // tap/click cards for extra confetti pop
+  document.querySelectorAll('.agenda-card').forEach(card => {
+    card.addEventListener('click', e => {
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      for (let i = 0; i < 30; i++) {
+        confettiPieces.push({
+          x: cx, y: cy,
+          w: Math.random() * 6 + 3, h: Math.random() * 3 + 2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 12,
+          vy: -(Math.random() * 6 + 2),
+          gravity: 0.2 + Math.random() * 0.1,
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 15,
+          opacity: 1,
+          decay: 0.012 + Math.random() * 0.008
+        });
+      }
+      drawConfetti();
+    });
+  });
+</script>
+
+</body>
+</html>
